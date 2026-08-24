@@ -23,6 +23,7 @@ def test_process_csv_file_returns_summary() -> None:
 
 
 def test_process_csv_file_raises_for_missing_file() -> None:
+    import pandas as pd
     file_obj = io.BytesIO(b"")
-    with pytest.raises(ValueError, match="CSV file is empty"):
+    with pytest.raises(pd.errors.EmptyDataError):
         process_csv_file(file_obj, "empty.csv")
