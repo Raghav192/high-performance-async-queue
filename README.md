@@ -62,4 +62,3 @@ docker compose up --build
 * FastAPI docs: http://localhost:8000/docs
 * RabbitMQ management: http://localhost:15672
 * Flower: http://localhost:5555
-```
