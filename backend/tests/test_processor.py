@@ -5,10 +5,14 @@ import pytest
 from app.core.processor import process_csv_file
 
 
+import io
+
 def test_process_csv_file_returns_summary() -> None:
     fixture = Path(__file__).parent / "fixtures" / "sample.csv"
-
-    result = process_csv_file(fixture)
+    with fixture.open("rb") as f:
+        file_obj = io.BytesIO(f.read())
+        
+    result = process_csv_file(file_obj, "sample.csv")
 
     assert result["filename"] == "sample.csv"
     assert result["row_count"] == 4
@@ -19,5 +23,6 @@ def test_process_csv_file_returns_summary() -> None:
 
 
 def test_process_csv_file_raises_for_missing_file() -> None:
-    with pytest.raises(FileNotFoundError):
-        process_csv_file("does-not-exist.csv")
+    file_obj = io.BytesIO(b"")
+    with pytest.raises(ValueError, match="CSV file is empty"):
+        process_csv_file(file_obj, "empty.csv")
